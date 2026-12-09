@@ -1,51 +1,75 @@
 <canvas id="c" class="absolute inset-0"></canvas>
 
 <script>
-var c = document.getElementById("c");
-var ctx = c.getContext("2d");
+  var c = document.getElementById("c");
+  var ctx = c.getContext("2d");
 
-//making the canvas full screen
-c.height = window.innerHeight;
-c.width = window.innerWidth;
+  var prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
 
-var binary = "010110101101010101010101111110110000100101010101101110101010110";
-//converting the string into an array of single characters
-binary = binary.split("");
+  // logo palette: rust + slate
+  var COLORS = ["#c98050", "#93a5ae", "#8b4a22", "#4c5860"];
+  var LINK_DIST = 130;
+  var particles = [];
 
-var font_size = 16;
-var columns = c.width/font_size; //number of columns for the rain
-//an array of drops - one per column
-var drops = [];
-//x below is the x coordinate
-//1 = y co-ordinate of the drop(same for every drop initially)
-for(var x = 0; x < columns; x++)
-	drops[x] = 1; 
+  function Particle() {
+    this.x = Math.random() * c.width;
+    this.y = Math.random() * c.height;
+    this.vx = (Math.random() - 0.5) * 0.35;
+    this.vy = (Math.random() - 0.5) * 0.35;
+    this.r = Math.random() * 1.6 + 0.5;
+    this.color = COLORS[(Math.random() * COLORS.length) | 0];
+  }
 
-//drawing the characters
-function draw()
-{
-	//Black BG for the canvas
-	//translucent BG to show trail
-	ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
-	ctx.fillRect(0, 0, c.width, c.height);
-	
-	ctx.fillStyle = "#0ea5e9"; 
-  ctx.font = font_size + "px arial";
-	//looping over drops
-	for(var i = 0; i < drops.length; i++)
-	{
-		var text = binary[Math.floor(Math.random()*binary.length)];
-		//x = i*font_size, y = value of drops[i]*font_size
-		ctx.fillText(text, i*font_size, drops[i]*font_size);
-		
-		//sending the drop back to the top randomly after it has crossed the screen
-		//adding a randomness to the reset to make the drops scattered on the Y axis
-		if(drops[i]*font_size > c.height && Math.random() > 0.975)
-			drops[i] = 0;
-		
-		//incrementing Y coordinate
-		drops[i]++;
-	}
-}
-setInterval(draw, 33);
+  function init() {
+    var count = Math.min(90, Math.floor(c.width / 16));
+    particles = [];
+    for (var i = 0; i < count; i++) particles.push(new Particle());
+  }
+
+  function resize() {
+    c.width = window.innerWidth;
+    c.height = window.innerHeight;
+    init();
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, c.width, c.height);
+
+    for (var i = 0; i < particles.length; i++) {
+      var p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0 || p.x > c.width) p.vx *= -1;
+      if (p.y < 0 || p.y > c.height) p.vy *= -1;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+
+      for (var j = i + 1; j < particles.length; j++) {
+        var q = particles[j];
+        var dx = p.x - q.x;
+        var dy = p.y - q.y;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < LINK_DIST) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle =
+            "rgba(147, 165, 174, " + (1 - dist / LINK_DIST) * 0.35 + ")";
+          ctx.lineWidth = 0.6;
+          ctx.stroke();
+        }
+      }
+    }
+
+    if (!prefersReducedMotion) requestAnimationFrame(draw);
+  }
+
+  resize();
+  window.addEventListener("resize", resize);
+  draw();
 </script>

@@ -2,6 +2,7 @@ export interface ProjectItem {
   position: string;
   range: string;
   description: string[];
+  url?: string;
 }
 
 export interface SkillItem {

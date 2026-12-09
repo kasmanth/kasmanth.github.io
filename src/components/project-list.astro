@@ -5,43 +5,141 @@ export interface Props {
   items: Array<ProjectItem>;
 }
 
-const { items} = Astro.props;
+const { items } = Astro.props;
 ---
 <div id="experience-list" class="min-h-screen flex flex-col justify-center w-full">
-    <div class="w-full px-2 sm:px-0">  
-      <div class="relative antialiased text-sm">  
-        <!-- Vertical bar running through middle -->
-        <div class="hidden sm:block w-1 bg-offset absolute h-full left-1/2 transform -translate-x-1/2"></div>
-        {
-            items.map((item, n) => {
-                const paddingClass = `w-full sm:w-1/2 ${n % 2 === 0 ? "sm:pr-8" : "sm:pl-8"}`                
-                const justifyClass = `flex ${n % 2 === 0 ? "justify-start" : "justify-end"} w-full mx-auto items-center`
-                
-                return (<div class="mt-6 sm:mt-0 sm:mb-12">
-                <div class="flex flex-col sm:flex-row items-center">
-                    <div class={justifyClass}>
-                    <div class={paddingClass}>
-                        <div class="p-4 bg-offset rounded-xl flex flex-col">
-                            <span class="text-primary font-bold">{item.position}</span>
-                            <br/>
-                            <ul class="font-light ml-4" style="list-style-type: square;">
-                                {item.description.map((desc)=>(
-                                    <li>{desc}</li>
-                                ))}
-                            </ul>
-                        </div>
+  <div class="w-full px-2 sm:px-0">
+    <div class="relative antialiased text-sm">
+      <!-- Vertical bar running through middle -->
+      <div class="timeline-line hidden sm:block w-1 bg-offset absolute h-full left-1/2 transform -translate-x-1/2"></div>
+      {
+        items.map((item, n) => {
+          const left = n % 2 === 0;
+          const paddingClass = `w-full sm:w-1/2 ${left ? "sm:pr-10" : "sm:pl-10"}`;
+          const justifyClass = `flex ${left ? "justify-start" : "justify-end"} w-full mx-auto items-center`;
+
+          return (
+            <div class="timeline-item mt-6 sm:mt-0 sm:mb-12">
+              <div class="flex flex-col sm:flex-row items-center">
+                <div class={justifyClass}>
+                  <div class={paddingClass}>
+                    <div class="p-6 bg-offset rounded-xl border border-default flex flex-col gap-2 transition-all duration-300 hover:-translate-y-1 hover:border-secondary">
+                      <span class="text-xs font-mono font-bold tracking-widest text-primary">{item.range}</span>
+                      <span class="text-primary font-bold text-base">
+                        {item.url ? (
+                          <a href={item.url} target="_blank" rel="noopener" class="hover:text-secondary">{item.position}</a>
+                        ) : (
+                          item.position
+                        )}
+                      </span>
+                      <ul class="font-light ml-4 space-y-1.5" style="list-style-type: square;">
+                        {item.description.map((desc) => (
+                          <li>{desc}</li>
+                        ))}
+                      </ul>
                     </div>
-                    </div>
-                    <div class="rounded-full bg-offset border-default border-4 w-8 h-8 absolute left-1/2 -translate-y-4 sm:translate-y-0 transform -translate-x-1/2 flex items-center justify-center">
-                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-default" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                     </svg> 
-                     <span class="-mt-20">{item.range}</span>
-                    </div>
+                  </div>
                 </div>
+                <div class="timeline-dot rounded-full border-2 border-primary bg-default w-4 h-4 absolute left-1/2 -translate-y-4 sm:translate-y-0 transform -translate-x-1/2"></div>
+              </div>
             </div>
-            )})
-          }
-      </div>
+          );
+        })
+      }
     </div>
   </div>
+</div>
+
+<style>
+  .timeline-item {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  .timeline-item.visible {
+    animation: fade-up 0.6s ease-out forwards;
+  }
+
+  @keyframes fade-up {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .timeline-dot {
+    animation: dot-pulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes dot-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(139, 74, 34, 0.45);
+    }
+
+    50% {
+      box-shadow: 0 0 0 10px rgba(139, 74, 34, 0);
+    }
+  }
+
+  .timeline-line {
+    transform: translateX(-50%) scaleY(0);
+    transform-origin: top;
+  }
+
+  .timeline-line.grown {
+    transform: translateX(-50%) scaleY(1);
+    transition: transform 1.5s ease-out;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .timeline-item {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
+
+    .timeline-dot {
+      animation: none;
+    }
+
+    .timeline-line {
+      transform: translateX(-50%);
+    }
+  }
+</style>
+
+<script>
+  const items = document.querySelectorAll(".timeline-item");
+  const line = document.querySelector(".timeline-line");
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.2 }
+  );
+
+  items.forEach((item, i) => {
+    item.style.transitionDelay = `${i * 120}ms`;
+    observer.observe(item);
+  });
+
+  if (line) {
+    const lineObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          line.classList.add("grown");
+          lineObserver.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.1 }
+    );
+    lineObserver.observe(line);
+  }
+</script>

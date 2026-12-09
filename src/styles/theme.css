@@ -1,19 +1,19 @@
 [data-theme="light"] {
-  --color-primary: theme("colors.indigo.500");
-  --color-secondary: theme("colors.sky.500");
-  --color-text: theme("colors.gray.900");
-  --color-text-offset: theme("colors.gray.600");
-  --color-background: theme("colors.gray.50");
-  --color-background-offset: theme("colors.gray.100");
-  --color-border: theme("colors.gray.900" / 10%);
+  --color-primary: #8b4a22; /* rust brown — logo accent */
+  --color-secondary: #4c5860; /* slate — logo dominant field */
+  --color-text: #2e3338;
+  --color-text-offset: #5a636b;
+  --color-background: #f4f1eb; /* logo off-white */
+  --color-background-offset: #eae5d8;
+  --color-border: rgba(46, 51, 56, 0.14);
 }
 
 [data-theme="dark"] {
-  --color-primary: theme("colors.indigo.400");
-  --color-secondary: theme("colors.sky.400");
-  --color-text: theme("colors.gray.50");
-  --color-text-offset: theme("colors.gray.400");
-  --color-background: theme("colors.gray.900");
-  --color-background-offset: theme("colors.gray.800");
-  --color-border: theme("colors.gray.50" / 10%);
+  --color-primary: #c98050; /* lighter rust for dark bg */
+  --color-secondary: #93a5ae; /* lighter slate */
+  --color-text: #f4f1eb;
+  --color-text-offset: #a9b2b8;
+  --color-background: #1f2428;
+  --color-background-offset: #2a3136;
+  --color-border: rgba(244, 241, 235, 0.14);
 }
