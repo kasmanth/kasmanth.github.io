@@ -1,9 +1,9 @@
 ---
-import { Icon } from "astro-icon";
+import { Icon } from "astro-icon/components";
 import ContentSection from "~/components/content-section.astro";
 ---
 
-<ContentSection title="About" subTitle={"- fortezhuo -"} id="about">
+<ContentSection title="About" subTitle={"- kasmanth -"} id="about">
   <Fragment slot="lead">
     with 10+ years of experience 
     <br/><span class="text-primary">building and modernizing enterprise web applications</span>
@@ -16,17 +16,17 @@ import ContentSection from "~/components/content-section.astro";
   </Fragment>
   <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 mt-14">
     <a
-      href="https://github.com/fortezhuo"
+      href="https://github.com/kasmanth"
       class="flex items-center justify-center gap-3 border-2 border-current px-6 py-4"
     >
-      <Icon pack="mdi" name="github" class="h-8" />
+      <Icon name="mdi:github" size={32} />
       <span>Github</span>
     </a>
     <a
-      href="https://www.linkedin.com/in/fortezhuo/"
+      href="https://www.linkedin.com/in/kasmanth/"
       class="flex items-center justify-center gap-3 border-2 border-current px-6 py-4"
     >
-      <Icon pack="mdi" name="linkedin" class="h-8" />
+      <Icon name="mdi:linkedin" size={32} />
       <span>LinkedIn</span>
     </a>
   </div>

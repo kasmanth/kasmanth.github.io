@@ -1,9 +1,9 @@
-# Forte Zhuo
+# Kasmanth
 
 ![image](https://user-images.githubusercontent.com/9128724/228556999-4c2a90d9-c8ea-4484-8194-8c13b1f6e322.png)
 ## Demo
 
-[My Resume Landing Page](https://fortezhuo.com)
+[My Resume Landing Page](https://kasmanth.com)
 
 ## Description
 
@@ -14,8 +14,8 @@ This is a resume landing page template based on [Astro Landing Page](https://git
 Run the following command on your local environment (using [PNPM](https://pnpm.io/)):
 
 ``` bash
-git clone --depth=1 https://github.com/fortezhuo/fortezhuo.my.id
-cd fortezhuo.my.id
+git clone --depth=1 https://github.com/kasmanth/kasmanth.my.id
+cd kasmanth.my.id
 pnpm install
 ```
 

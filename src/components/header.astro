@@ -1,9 +1,9 @@
 ---
-import { Icon } from "astro-icon";
-import { Picture } from "@astrojs/image/components";
+import { Icon } from "astro-icon/components";
+import { Picture } from "astro:assets";
 import ThemeSwitcher from "~/components/theme-switcher.astro";
 import type { NavItem } from "~/types";
-import logo from "../assets/forte.png"
+import logo from "../assets/kasmanth.png"
 
 const navItems: Array<NavItem> = [
   { title: "About", url: "#about" },
@@ -21,7 +21,7 @@ const sizes = "(min-width: 640px) 42vw, 67vw";
   class="absolute bottom-0 z-20 flex w-full items-center justify-between border-b border-transparent px-8 py-4 text-white"
 >
   <a class="flex items-center gap-3 hover:!text-default" href="#">
-    <h1 class="sr-only">Forte Zhuo</h1>
+    <h1 class="sr-only">Kasmanth</h1>
     <Picture
     class="object-cover w-10 h-10"
     src={logo}
@@ -30,7 +30,7 @@ const sizes = "(min-width: 640px) 42vw, 67vw";
     loading="eager"
     alt="Logo"
   />
-    <h4 class="font-bold">Forte Zhuo</h4>
+    <h4 class="font-bold">Kasmanth</h4>
   </a>
   <div>
     <div class="flex items-center gap-6">
@@ -53,7 +53,7 @@ const sizes = "(min-width: 640px) 42vw, 67vw";
         class="btn sm:hidden"
         aria-label="Navigation"
       >
-        <Icon pack="mdi" name="menu" class="h-8" />
+        <Icon name="mdi:menu" size={32} />
       </button>
       <ThemeSwitcher />
     </div>
@@ -67,7 +67,7 @@ const sizes = "(min-width: 640px) 42vw, 67vw";
               class="btn"
               aria-label="Close navigation"
             >
-              <Icon pack="mdi" name="close" class="h-8" />
+              <Icon name="mdi:close" size={32} />
             </button>
           </header>
           <div class="flex justify-center">
