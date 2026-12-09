@@ -7,14 +7,14 @@ const widths = [450, 800];
 const sizes = "(min-width: 640px) 42vw, 67vw";
 ---
 
-<section class="relative h-full bg-[#181c1f]">
+<section class="splash relative h-full">
   <Matrix />
   <div class="relative grid h-full place-items-center sm:grid-cols-2">
     <h2
       class="flex flex-col gap-2 self-end sm:gap-4 sm:self-auto sm:justify-self-end"
     >
       <div
-        class="text-white text-center font-medium tracking-tighter text-2xl sm:text-4xl font-mono"
+        class="hero-title text-center font-medium tracking-tighter text-2xl sm:text-4xl font-mono"
       >
         Hello, <span class="type" style="--n:50">my name is<br/>
         Hedi<br/>Senior Full Stack Developer</span> 
@@ -52,6 +52,20 @@ const sizes = "(min-width: 640px) 42vw, 67vw";
 </noscript>
 
 <style>
+  .splash {
+    background: #181c1f;
+    --splash-fg: #fff;
+  }
+
+  :global([data-theme="light"]) .splash {
+    background: var(--color-background);
+    --splash-fg: var(--color-primary);
+  }
+
+  .hero-title {
+    color: var(--splash-fg);
+  }
+
   @keyframes float {
     0% {
       transform: translate3d(0, 0, 0);
@@ -82,8 +96,8 @@ const sizes = "(min-width: 640px) 42vw, 67vw";
   .type {
     color:#0000;
     background:
-      linear-gradient(-90deg,#fff 5px,#0000 0) 10px 0,
-      linear-gradient(#fff 0 0) 0 0;
+      linear-gradient(-90deg,var(--splash-fg) 5px,#0000 0) 10px 0,
+      linear-gradient(var(--splash-fg) 0 0) 0 0;
     background-size:calc(var(--n)*1ch) 200%;
     -webkit-background-clip:padding-box,text;
     background-clip:padding-box,text;
@@ -113,8 +127,8 @@ const sizes = "(min-width: 640px) 42vw, 67vw";
     text-shadow: 0;
     width: 13px;
     height: 13px;
-    border-bottom: 2px solid #fff;
-    border-right: 2px solid #fff;
+    border-bottom: 2px solid var(--splash-fg);
+    border-right: 2px solid var(--splash-fg);
     left: 50%;
     -webkit-transform: translate(-50%, 0%) rotate(45deg);
     -moz-transform: translate(-50%, 0%) rotate(45deg);
