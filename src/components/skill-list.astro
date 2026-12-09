@@ -11,14 +11,14 @@ const { items } = Astro.props;
 
 <div class="w-full max-w-6xl space-y-2">
   <div class="relative px-0 py-2">
-    <ul class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+    <ul class="grid grid-cols-3 gap-2 sm:gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
       {
         items.map((item) => (
-          <li class="skill-card group relative flex flex-col items-center justify-center gap-3 rounded-xl border border-default bg-offset px-4 py-6 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary">
+          <li class="skill-card group relative flex flex-col items-center justify-center gap-2 rounded-xl border border-default bg-offset px-2 py-4 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary group-hover:text-primary sm:gap-3 sm:px-4 sm:py-6">
             <div class="icon-wrap transition-transform duration-300 group-hover:scale-110">
-              <Icon size={48} name={item.icon} />
+              <Icon size={48} class="skill-icon" name={item.icon} />
             </div>
-            <span class="text-sm text-center font-medium transition-colors duration-300 group-hover:text-primary">
+            <span class="text-xs text-center font-medium transition-colors duration-300 group-hover:text-primary sm:text-sm">
               {item.title}
             </span>
             <span class="pointer-events-none absolute inset-0 rounded-xl opacity-0 transition-opacity duration-300 group-hover:opacity-100" style="box-shadow: inset 0 0 0 1px var(--color-primary), 0 8px 24px -12px var(--color-primary);"></span>
@@ -49,6 +49,18 @@ const { items } = Astro.props;
   .icon-wrap {
     filter: saturate(0.7);
     transition: filter 0.3s ease, transform 0.3s ease;
+  }
+
+  :global(.skill-icon) {
+    width: 30px;
+    height: 30px;
+  }
+
+  @media (min-width: 640px) {
+    :global(.skill-icon) {
+      width: 48px;
+      height: 48px;
+    }
   }
 
   .group:hover .icon-wrap {
