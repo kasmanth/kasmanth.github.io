@@ -11,20 +11,21 @@ const { items } = Astro.props;
   <div class="w-full px-2 sm:px-0">
     <div class="relative antialiased text-sm">
       <!-- Vertical bar running through middle -->
-      <div class="timeline-line hidden sm:block w-1 bg-offset absolute h-full left-1/2 transform -translate-x-1/2"></div>
+      <div class="timeline-line hidden sm:block w-1 absolute h-full left-1/2 transform -translate-x-1/2"></div>
       {
         items.map((item, n) => {
           const left = n % 2 === 0;
-          const paddingClass = `w-full sm:w-1/2 ${left ? "sm:pr-10" : "sm:pl-10"}`;
+          const paddingClass = `w-full sm:w-1/2 ${left ? "sm:pr-12" : "sm:pl-12"}`;
           const justifyClass = `flex ${left ? "justify-start" : "justify-end"} w-full mx-auto items-center`;
+          const slide = left ? "from-left" : "from-right";
 
           return (
-            <div class="timeline-item mt-6 sm:mt-0 sm:mb-12">
+            <div class={`timeline-item ${slide} mt-6 sm:mt-0 sm:mb-14`}>
               <div class="flex flex-col sm:flex-row items-center">
                 <div class={justifyClass}>
                   <div class={paddingClass}>
-                    <div class="p-6 bg-offset rounded-xl border border-default flex flex-col gap-2 transition-all duration-300 hover:-translate-y-1 hover:border-secondary">
-                      <span class="text-xs font-mono font-bold tracking-widest text-primary">{item.range}</span>
+                    <div class="project-card p-6 bg-offset rounded-xl border border-default flex flex-col gap-2 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary">
+                      <span class="sm:hidden text-xs font-mono font-bold tracking-widest text-primary">{item.range}</span>
                       <span class="text-primary font-bold text-base">
                         {item.url ? (
                           <a href={item.url} target="_blank" rel="noopener" class="hover:text-secondary">{item.position}</a>
@@ -40,7 +41,10 @@ const { items } = Astro.props;
                     </div>
                   </div>
                 </div>
-                <div class="timeline-dot rounded-full border-2 border-primary bg-default w-4 h-4 absolute left-1/2 -translate-y-4 sm:translate-y-0 transform -translate-x-1/2"></div>
+                <div class="timeline-marker hidden sm:flex absolute left-1/2 -translate-x-1/2 flex-col items-center gap-1.5">
+                  <span class="timeline-dot block w-3 h-3 rounded-full bg-primary border-2 border-default"></span>
+                  <span class="text-[0.65rem] font-mono font-bold text-primary bg-offset border border-default rounded-full px-2.5 py-0.5">{item.range}</span>
+                </div>
               </div>
             </div>
           );
@@ -53,17 +57,24 @@ const { items } = Astro.props;
 <style>
   .timeline-item {
     opacity: 0;
-    transform: translateY(24px);
+  }
+
+  .timeline-item.from-left {
+    transform: translateX(-40px);
+  }
+
+  .timeline-item.from-right {
+    transform: translateX(40px);
   }
 
   .timeline-item.visible {
-    animation: fade-up 0.6s ease-out forwards;
+    animation: slide-in 0.6s ease-out forwards;
   }
 
-  @keyframes fade-up {
+  @keyframes slide-in {
     to {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateX(0);
     }
   }
 
@@ -83,6 +94,7 @@ const { items } = Astro.props;
   }
 
   .timeline-line {
+    background: linear-gradient(var(--color-primary), var(--color-secondary));
     transform: translateX(-50%) scaleY(0);
     transform-origin: top;
   }
@@ -90,6 +102,10 @@ const { items } = Astro.props;
   .timeline-line.grown {
     transform: translateX(-50%) scaleY(1);
     transition: transform 1.5s ease-out;
+  }
+
+  .project-card:hover {
+    box-shadow: 0 14px 36px -16px var(--color-primary);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -126,7 +142,7 @@ const { items } = Astro.props;
   );
 
   items.forEach((item, i) => {
-    item.style.transitionDelay = `${i * 120}ms`;
+    item.style.animationDelay = `${i * 140}ms`;
     observer.observe(item);
   });
 

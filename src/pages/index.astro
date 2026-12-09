@@ -61,6 +61,11 @@ const description =
   <body
     class="h-full overflow-x-hidden bg-default text-default text-base selection:bg-secondary selection:text-white"
   >
+    <div
+      id="scroll-progress"
+      class="fixed top-0 left-0 z-50 h-1 w-full origin-left scale-x-0"
+      style="background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));"
+    ></div>
     <Header />
     <Splash />
     <div class="space-y-24 px-8 py-32">
@@ -70,5 +75,15 @@ const description =
       <Gallery />
     </div>
     <Footer />
+    <script is:inline>
+      const bar = document.getElementById("scroll-progress");
+      const update = () => {
+        const h = document.documentElement;
+        const max = h.scrollHeight - h.clientHeight;
+        bar.style.transform = `scaleX(${max > 0 ? h.scrollTop / max : 0})`;
+      };
+      window.addEventListener("scroll", update, { passive: true });
+      update();
+    </script>
   </body>
 </html>

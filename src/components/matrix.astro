@@ -16,8 +16,8 @@
   function Particle() {
     this.x = Math.random() * c.width;
     this.y = Math.random() * c.height;
-    this.vx = (Math.random() - 0.5) * 0.35;
-    this.vy = (Math.random() - 0.5) * 0.35;
+    this.vx = (Math.random() - 0.5) * 1;
+    this.vy = (Math.random() - 0.5) * 1;
     this.r = Math.random() * 1.6 + 0.5;
     this.color = COLORS[(Math.random() * COLORS.length) | 0];
   }

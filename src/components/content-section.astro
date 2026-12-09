@@ -2,18 +2,19 @@
 export interface Props {
   id: string;
   title: string;
-  subTitle?:string;
-  paragraphClass?:string
+  subTitle?: string;
+  paragraphClass?: string;
 }
 
 const { title, id, paragraphClass, subTitle } = Astro.props;
-const pClass = `${paragraphClass} max-w-xl text-center font-extrabold text-2x`
-const subClass = subTitle ? `block gradient-text text-center font-light tracking-tight text-3xl` : "hidden"
+const pClass = `${paragraphClass ?? ""} max-w-xl text-center font-extrabold text-2x`;
+const subClass = subTitle ? `block gradient-text text-center font-light tracking-tight text-3xl` : "hidden";
 ---
 
 <section
   id={id}
   class="flex scroll-mt-24 flex-col items-center gap-4 space-y-8"
+  data-title-anim
 >
   <div class="flex flex-col items-center gap-4">
     <slot name="eyebrow" />
@@ -23,6 +24,7 @@ const subClass = subTitle ? `block gradient-text text-center font-light tracking
       {title}
       <span class={subClass}>{subTitle}</span>
     </h2>
+    <span class="title-underline"></span>
   </div>
   <div class="content">
     <p class={pClass}>
@@ -31,3 +33,66 @@ const subClass = subTitle ? `block gradient-text text-center font-light tracking
     <slot />
   </div>
 </section>
+
+<style>
+  .title-underline {
+    display: block;
+    height: 3px;
+    width: 64px;
+    border-radius: 9999px;
+    background: linear-gradient(
+      90deg,
+      var(--color-primary),
+      var(--color-secondary)
+    );
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.6s ease;
+  }
+
+  section.title-visible .title-underline {
+    transform: scaleX(1);
+  }
+
+  .content > p {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease 0.15s, transform 0.6s ease 0.15s;
+  }
+
+  section.title-visible .content > p {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .title-underline {
+      transform: scaleX(1);
+      transition: none;
+    }
+
+    .content > p {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const sections = document.querySelectorAll("section[data-title-anim]");
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("title-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.3 }
+  );
+
+  sections.forEach((s) => observer.observe(s));
+</script>

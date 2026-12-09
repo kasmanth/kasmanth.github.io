@@ -13,32 +13,115 @@ const sizes = "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw";
 const isInternal = site.url === "#";
 ---
 
-<div class="group aspect-video hover:!text-default relative outline-none">
-  <figure class="relative h-full w-full overflow-hidden outline-none">
-    <Picture
-      class="object-cover w-full h-full transition-all duration-300 bg-cover group-hover:scale-110 group-hover:opacity-20 group-focus:scale-110 group-focus:opacity-20"
-      src={site.image}
-      widths={widths}
-      sizes={sizes}
-      alt={site.title}
-    />
-    
-    <figcaption class="absolute inset-0">
+<div class="gallery-card">
+  <div
+    class="group relative aspect-video overflow-hidden rounded-xl border border-default transition-all duration-300 hover:-translate-y-1.5 hover:border-primary"
+    style="box-shadow: none;"
+  >
+    <figure class="relative h-full w-full overflow-hidden">
+      <Picture
+        class="h-full w-full object-cover transition-all duration-500 bg-cover group-hover:scale-110 group-hover:rotate-1 group-focus:scale-110 group-focus:rotate-1"
+        src={site.image}
+        widths={widths}
+        sizes={sizes}
+        alt={site.title}
+      />
       <div
-        class="flex h-full flex-col items-center justify-center gap-2 opacity-0 transition-all duration-300 group-hover:opacity-100 group-focus:opacity-100"
+        class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus:opacity-100"
+      ></div>
+      <div class="shine pointer-events-none absolute inset-0"></div>
+    </figure>
+
+    <figcaption class="absolute inset-x-0 bottom-0 p-4">
+      <div
+        class="translate-y-6 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus:translate-y-0 group-focus:opacity-100"
       >
-          <a 
-            target={isInternal ? undefined : "_blank"} 
-            href={site.url} 
-            class={`absolute inset-0 z-10 flex items-center justify-center focus:outline-none outline-none ${
-              isInternal ? "pointer-events-none cursor-default" : ""
-            }`}
-          >
-            <h3 class="text-center font-semibold uppercase text-xl">
-              {site.title}
-            </h3>
-          </a>
+        <span class="mb-2 block h-0.5 w-8 bg-primary"></span>
+        <h3 class="font-semibold uppercase text-xl text-white">{site.title}</h3>
       </div>
     </figcaption>
-  </figure>
+
+    <a
+      target={isInternal ? undefined : "_blank"}
+      href={site.url}
+      rel={isInternal ? undefined : "noopener"}
+      class={`absolute inset-0 z-10 focus:outline-none outline-none ${
+        isInternal ? "pointer-events-none cursor-default" : ""
+      }`}
+      aria-label={isInternal ? undefined : site.title}
+    ></a>
+  </div>
 </div>
+
+<style>
+  .gallery-card {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  .gallery-card.visible {
+    animation: gallery-in 0.5s ease-out forwards;
+  }
+
+  @keyframes gallery-in {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .shine::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+      105deg,
+      transparent,
+      rgba(255, 255, 255, 0.25),
+      transparent
+    );
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+  }
+
+  .group:hover .shine::before,
+  .group:focus-within .shine::before {
+    left: 125%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gallery-card {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
+
+    .shine::before {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const cards = document.querySelectorAll(".gallery-card");
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.1 }
+  );
+
+  cards.forEach((card, i) => {
+    card.style.animationDelay = `${(i % 3) * 90}ms`;
+    observer.observe(card);
+  });
+</script>

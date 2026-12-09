@@ -5,29 +5,37 @@ import ContentSection from "~/components/content-section.astro";
 
 <ContentSection title="About" subTitle={"- kasmanth -"} id="about">
   <Fragment slot="lead">
-    with 10+ years of experience 
+    with 10+ years of experience
     <br/><span class="text-primary">building and modernizing enterprise web applications</span>
-    <br/>Specialized in designing 
-    <br/>internal platforms and frontend architectures that bridge legacy systems with 
-    <br/><span class="text-primary">modern React and Node.js ecosystems</span> 
-    <br/>Strong background in 
+    <br/>Specialized in designing
+    <br/>internal platforms and frontend architectures that bridge legacy systems with
+    <br/><span class="text-primary">modern React and Node.js ecosystems</span>
+    <br/>Strong background in
     <br/><span class="text-primary">platform engineering, frontend modernization</span>
-    <br/>and pragmatic system design within long‑lived enterprise environments.  
+    <br/>and pragmatic system design within long‑lived enterprise environments.
   </Fragment>
   <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 mt-14">
     <a
       href="https://github.com/kasmanth"
-      class="flex items-center justify-center gap-3 border-2 border-current px-6 py-4"
+      target="_blank"
+      rel="noopener"
+      class="about-btn group relative flex items-center justify-center gap-3 overflow-hidden border-2 border-default px-6 py-4 transition-colors duration-300 hover:border-primary hover:text-white"
     >
-      <Icon name="mdi:github" size={32} />
-      <span>Github</span>
+      <span class="absolute inset-0 z-0 origin-bottom scale-y-0 bg-primary transition-transform duration-300 group-hover:scale-y-100"></span>
+      <Icon name="mdi:github" size={32} class="relative z-10" />
+      <span class="relative z-10">Github</span>
+      <Icon name="mdi:arrow-right" size={20} class="relative z-10 -translate-x-2 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
     </a>
     <a
       href="https://www.linkedin.com/in/kasmanth/"
-      class="flex items-center justify-center gap-3 border-2 border-current px-6 py-4"
+      target="_blank"
+      rel="noopener"
+      class="about-btn group relative flex items-center justify-center gap-3 overflow-hidden border-2 border-default px-6 py-4 transition-colors duration-300 hover:border-primary hover:text-white"
     >
-      <Icon name="mdi:linkedin" size={32} />
-      <span>LinkedIn</span>
+      <span class="absolute inset-0 z-0 origin-bottom scale-y-0 bg-primary transition-transform duration-300 group-hover:scale-y-100"></span>
+      <Icon name="mdi:linkedin" size={32} class="relative z-10" />
+      <span class="relative z-10">LinkedIn</span>
+      <Icon name="mdi:arrow-right" size={20} class="relative z-10 -translate-x-2 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
     </a>
   </div>
 </ContentSection>
