@@ -1,6 +1,6 @@
 # Kasmanth
 
-![image](https://user-images.githubusercontent.com/9128724/228556999-4c2a90d9-c8ea-4484-8194-8c13b1f6e322.png)
+![Kasmanth landing page](./screenshot.png)
 ## Demo
 
 [My Resume Landing Page](https://kasmanth.com)
